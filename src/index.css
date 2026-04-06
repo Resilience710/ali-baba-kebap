@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dark:           #1D1C1C;
+  --dark-800:       #252424;
+  --dark-700:       #2E2D2D;
+  --dark-600:       #3A3939;
+  --brand-red:      #E2293F;
+  --brand-red-light:#F04455;
+  --brand-red-dark: #C21E32;
+  --brand-green:    #41C485;
+  --brand-gold:     #F3B404;
+  --text-primary:   #F8F8F8;
+  --text-secondary: #9CA3AF;
+  --text-muted:     #6B7280;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--dark);
+    color: var(--text-primary);
+    font-family: 'Poppins', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* ── Primary button — red CTA ── */
+  .btn-primary {
+    @apply bg-terracotta hover:bg-terracotta-light text-white font-semibold px-8 py-3.5
+           rounded-xl transition-all duration-300 cursor-pointer text-sm tracking-wide
+           shadow-lg shadow-terracotta/25 hover:shadow-xl hover:shadow-terracotta/35
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* ── Outline button — secondary action ── */
+  .btn-outline {
+    @apply border border-white/25 text-white/85 hover:border-white/50 hover:text-white
+           font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 cursor-pointer
+           text-sm tracking-wide hover:bg-white/5 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* ── Section heading ── */
+  .section-title {
+    @apply font-bold text-4xl md:text-5xl text-cream leading-tight;
+  }
+
+  /* ── Section label / badge ── */
+  .section-subtitle {
+    @apply text-brand-green uppercase tracking-[0.3em] text-xs font-semibold mb-3 block;
+  }
+
+  /* ── Divider line ── */
+  .section-divider {
+    @apply w-12 h-0.5 bg-terracotta mx-auto mt-4 mb-10 rounded-full;
+  }
+
+  /* ── Glass card — semi-transparent dark surface ── */
+  .glass-card {
+    background: rgba(37, 36, 36, 0.75);
+    border: 1px solid rgba(248, 248, 248, 0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* ── Premium card — solid dark surface with red hover glow ── */
+  .premium-card {
+    @apply border border-cream/8 bg-charcoal-800 transition-all duration-400 rounded-2xl;
+  }
+
+  .premium-card:hover {
+    border-color: rgba(226, 41, 63, 0.3);
+    box-shadow: 0 12px 40px rgba(226, 41, 63, 0.08), 0 0 0 1px rgba(226, 41, 63, 0.12);
+    transform: translateY(-3px);
+  }
+
+  /* ── Feature card ── */
+  .feature-card {
+    @apply bg-charcoal-800 border border-white/5 rounded-2xl p-8
+           transition-all duration-300 hover:-translate-y-2
+           hover:border-terracotta/20 hover:shadow-xl hover:shadow-terracotta/5;
+  }
+
+  /* ── Tag / badge chip ── */
+  .tag-badge {
+    @apply inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5
+           rounded-full border tracking-wide;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+  }
+
+  .text-shadow-hero {
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .duration-400 {
+    transition-duration: 400ms;
+  }
+}
+
+/* ── Hero slow zoom ── */
+@keyframes slowZoom {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+.hero-zoom {
+  animation: slowZoom 20s ease-out forwards;
+}
+
+/* ── Subtle float ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ── Shimmer for gold/premium elements ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-gold {
+  background: linear-gradient(90deg, transparent 0%, rgba(243, 180, 4, 0.15) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ── Scroll cue ── */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; height: 36px; }
+  50%       { opacity: 0.8; height: 52px; }
+}
+.scroll-cue-line {
+  animation: scrollPulse 2.5s ease-in-out infinite;
+}
+
+/* ── Glow pulse for hero image ── */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.75; transform: scale(1.05); }
+}
+.glow-pulse {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: #1D1C1C; }
+::-webkit-scrollbar-thumb { background: #E2293F; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #F04455; }
+
+/* ── Line-clamp utilities ── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Smooth lazy-image load ── */
+img { transition: opacity 0.3s ease; }
+img[loading="lazy"]        { opacity: 0; }
+img[loading="lazy"].loaded,
+img:not([loading])         { opacity: 1; }
+
+/* ── Subtle grid/dot background texture ── */
+.dot-grid-bg {
+  background-image: radial-gradient(rgba(248,248,248,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Radial spotlight ── */
+.spotlight-red {
+  background: radial-gradient(ellipse at 70% 50%, rgba(226,41,63,0.08) 0%, transparent 65%);
+}
+.spotlight-right {
+  background: radial-gradient(ellipse at 85% 40%, rgba(226,41,63,0.12) 0%, transparent 55%);
+}
